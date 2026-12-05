@@ -1,0 +1,84 @@
+--- orig/globals.h	2026-11-09 12:55:04.927403851 +0000
++++ runcpm/globals.h	2026-11-09 12:55:04.950584127 +0000
+@@ -47,7 +47,7 @@
+ // #define ABDOS				// Based on work by Pavel Zampach (https://www.chstercius.cz/runcpm/)
+ //  This requires ABDOS.SYS to be present on A: user 0 - see 'abdos' folder under 'tools'
+ 
+-#if defined(_WIN32) || defined(ARDUINO)  // Windows needs a default CCP defined to compile as there's no Makefile
++#if defined(_WIN32) || defined(ARDUINO) || defined(RUNCPM_PICO_SDK)  // Windows needs a default CCP defined to compile as there's no Makefile
+     #define CCP_INTERNAL
+ // #define CCP_DR
+ // #define CCP_CCPZ
+--- orig/cpu1.h	2026-11-09 12:55:04.929409343 +0000
++++ runcpm/cpu1.h	2026-11-09 12:55:04.951846724 +0000
+@@ -1070,7 +1070,7 @@
+             	    uint32 delay_ms = 10 - (now - last_millis);
+ #ifdef _WIN32
+                 	Sleep(delay_ms);
+-#elif defined(ARDUINO)
++#elif defined(ARDUINO) || defined(RUNCPM_PICO_SDK)
+             	    delay(delay_ms);
+ #else
+                 	usleep(delay_ms * 1000);
+--- orig/cpu2.h	2026-11-09 12:55:04.931273144 +0000
++++ runcpm/cpu2.h	2026-11-09 12:55:04.952529208 +0000
+@@ -254,7 +254,7 @@
+             	    uint32 delay_ms = 10 - (now - last_millis);
+ #ifdef _WIN32
+                 	Sleep(delay_ms);
+-#elif defined(ARDUINO)
++#elif defined(ARDUINO) || defined(RUNCPM_PICO_SDK)
+             	    delay(delay_ms);
+ #else
+                 	usleep(delay_ms * 1000);
+--- orig/cpu3.h	2026-11-09 12:55:04.933563932 +0000
++++ runcpm/cpu3.h	2026-11-09 12:55:04.952990788 +0000
+@@ -253,7 +253,7 @@
+             	    uint32 delay_ms = 10 - (now - last_millis);
+ #ifdef _WIN32
+                 	Sleep(delay_ms);
+-#elif defined(ARDUINO)
++#elif defined(ARDUINO) || defined(RUNCPM_PICO_SDK)
+             	    delay(delay_ms);
+ #else
+                 	usleep(delay_ms * 1000);
+--- orig/cpu4.h	2026-11-09 12:55:04.935273838 +0000
++++ runcpm/cpu4.h	2026-11-09 12:55:04.955541996 +0000
+@@ -917,7 +917,7 @@
+         } \
+     }
+ 
+-static inline void Z80run(uint32 cpu_delay) {
++RUNCPM_RAMFUNC_ATTR static void Z80run(uint32 cpu_delay) {
+     uint8 opcode;
+     int mode = 0;
+     
+@@ -973,7 +973,7 @@
+             	    uint32 delay_ms = 10 - (now - last_millis);
+ #ifdef _WIN32
+                 	Sleep(delay_ms);
+-#elif defined(ARDUINO)
++#elif defined(ARDUINO) || defined(RUNCPM_PICO_SDK)
+             	    delay(delay_ms);
+ #else
+                 	usleep(delay_ms * 1000);
+--- orig/cpu_mhz.h	2026-11-09 12:55:04.937008146 +0000
++++ runcpm/cpu_mhz.h	2026-11-09 12:55:04.954476429 +0000
+@@ -28,7 +28,7 @@
+    estimated clock at which the CPU is running */
+ void Z80estimateClock(void) {
+ 	const uint8 testCode[] = {
+-#ifdef ARDUINO
++#if defined(ARDUINO) || defined(RUNCPM_PICO_SDK)
+ 		0x11, 0xF4, 0x01, // LD DE, 500
+ 		0x01, 0xE8, 0x03, // LD BC, 1000
+ #else
+@@ -77,7 +77,7 @@
+ 	uint8 t_jr = z80_tstates_main[0x20];
+ 	uint8 t_halt = z80_tstates_main[0x76];
+ 	
+-#ifdef ARDUINO
++#if defined(ARDUINO) || defined(RUNCPM_PICO_SDK)
+ 	uint16 outer_iters = 500;
+ 	uint16 inner_iters = 1000;
+ #else
