@@ -29,12 +29,12 @@ Options (`-DNAME=value` on the cmake line):
 - `RUNCPM_CPM=3|2.2` (default 3), `RUNCPM_BANKS=n` (default 2 for CP/M 3, 1 for 2.2), `RUNCPM_CPU=1..4` (default 4)
 - `RUNCPM_Z80_IN_RAM=ON|OFF` (default OFF; ON may overflow RAM with 2 banks)
 - `RUNCPM_SYS_KHZ` + `RUNCPM_VREG` overclock, e.g. `-DRUNCPM_SYS_KHZ=200000 -DRUNCPM_VREG=VREG_VOLTAGE_1_15`.
-  Default is stock 125 MHz (RP2040) / 150 MHz (RP2350); 276 MHz @1.20 V did not enumerate USB on the test board.
+  Default is 150 MHz on both RP2040 and RP2350; 276 MHz @1.20 V did not enumerate USB on the test board.
 
 Example CP/M 2.2 build: `cmake -S . -B build -DRUNCPM_CPM=2.2`
 
 ## Status
-Builds with pico-sdk 2.x / carlk3 library, boots and runs `dir` on a Pico at 125 MHz. Other options above are only compile-checked.
+Builds with pico-sdk 2.x / carlk3 library, boots and runs `dir` on a Pico at 125 MHz. The 150 MHz RP2040 default and other options above have only been compile-checked.
 
 ## Behaviour differences vs the Arduino build
 - `_sys_extendfile` fixed (original had an unsigned underflow and never padded).

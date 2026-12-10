@@ -73,7 +73,7 @@ extern "C" {
 
 // =========================================================================================
 // Clock / core voltage. Override with -DRUNCPM_SYS_KHZ=... -DRUNCPM_VREG=... (see CMakeLists.txt)
-//   RP2040 (Pico)   : 125 MHz @ 1.10 V   (stock; 276 MHz @ 1.20 V failed to enumerate USB on the test board)
+//   RP2040 (Pico)   : 150 MHz @ 1.10 V   (276 MHz @ 1.20 V failed to enumerate USB on the test board)
 //   RP2350 (Pico 2) : 150 MHz @ 1.10 V   (stock)
 // Overclock with e.g. -DRUNCPM_SYS_KHZ=200000 -DRUNCPM_VREG=VREG_VOLTAGE_1_15
 // =========================================================================================
@@ -81,7 +81,7 @@ extern "C" {
   #if PICO_RP2350
     #define RUNCPM_SYS_KHZ 150000
   #else
-    #define RUNCPM_SYS_KHZ 125000
+    #define RUNCPM_SYS_KHZ 150000
   #endif
   #define RUNCPM_VREG VREG_VOLTAGE_1_10
 #endif

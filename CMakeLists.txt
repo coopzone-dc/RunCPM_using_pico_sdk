@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.13)
 set(PICO_BOARD pico CACHE STRING "pico (RP2040) or pico2 (RP2350)")
 option(RUNCPM_Z80_IN_RAM "Run the Z80 interpreter loop from RAM instead of flash (XIP)" OFF)
 option(RUNCPM_STDIO_USB  "Console on USB CDC (OFF = UART0 GPIO0/1 @115200)" ON)
-set(RUNCPM_SYS_KHZ "" CACHE STRING "Override system clock in kHz (default: 125000 on RP2040, 150000 on RP2350)")
+set(RUNCPM_SYS_KHZ "" CACHE STRING "Override system clock in kHz (default: 150000 on RP2040 and RP2350)")
 set(RUNCPM_VREG    "" CACHE STRING "Override core voltage, e.g. VREG_VOLTAGE_1_20")
 
 set(RUNCPM_CPM "3" CACHE STRING "CP/M version to emulate: 3 or 2.2")
