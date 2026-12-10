@@ -12,6 +12,13 @@ set_property(CACHE RUNCPM_CPM PROPERTY STRINGS 3 2.2)
 set(RUNCPM_BANKS "" CACHE STRING "RAM banks (default: 2 for CP/M 3, 1 for CP/M 2.2; 1 = fastest)")
 set(RUNCPM_CPU "4" CACHE STRING "Z80 core: 1, 2, 3 or 4 (cpuN.h)")
 
+if (NOT RUNCPM_CPM STREQUAL "3" AND NOT RUNCPM_CPM STREQUAL "2.2")
+    message(FATAL_ERROR "RUNCPM_CPM must be 3 or 2.2 (got '${RUNCPM_CPM}')")
+endif()
+if (NOT RUNCPM_CPU MATCHES "^[1-4]$")
+    message(FATAL_ERROR "RUNCPM_CPU must be 1, 2, 3 or 4 (got '${RUNCPM_CPU}')")
+endif()
+
 # the Arduino 276 MHz build pushes the QSPI flash clock past its rating at div 2 -> use div 4
 set(PICO_FLASH_SPI_CLKDIV 4 CACHE STRING "")
 

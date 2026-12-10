@@ -230,7 +230,7 @@ static inline void Z80reset(void) {
 #include "debug.h"
 #endif
 
-static inline void Z80run(uint32 cpu_delay) {
+RUNCPM_RAMFUNC_ATTR static void Z80run(uint32 cpu_delay) {
 	uint32 temp = 0;
 	uint32 acu;
 	uint32 sum;

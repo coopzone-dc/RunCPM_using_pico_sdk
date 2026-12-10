@@ -230,7 +230,7 @@ static void alu(uint8 op, uint8 val) {
 #include "debug.h"
 #endif
 
-static inline void Z80run(uint32 cpu_delay) {
+RUNCPM_RAMFUNC_ATTR static void Z80run(uint32 cpu_delay) {
     uint8 opcode;
     uint8 x, y, z, p, q;
     int mode = 0; // 0=HL, 1=IX, 2=IY

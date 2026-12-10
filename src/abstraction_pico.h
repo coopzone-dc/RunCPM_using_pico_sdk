@@ -257,6 +257,9 @@ uint8 _sys_isreadonly(uint8 *filename) {
 int _sys_truncate(uint8 *filename, long length) {
     int result = -1;
 
+    if (length < 0)
+        return result;
+
     RC_LED_ON();
     if (sd_open((const char *)filename, FA_READ | FA_WRITE)) {
         if ((FSIZE_t)length >= f_size(&gF)) {
@@ -368,12 +371,16 @@ static uint8 _readrecord(uint8 *filename, long fpos, bool rand) {
         if ((FSIZE_t)fpos <= f_size(&gF) && f_lseek(&gF, (FSIZE_t)fpos) == FR_OK) { // SdFat: seek past EOF fails
             UINT bytesread = 0;
             memset(dmabuf, 0x1a, BlkSZ);
-            f_read(&gF, dmabuf, BlkSZ, &bytesread);
-            if (bytesread) {
+            FRESULT read_result = f_read(&gF, dmabuf, BlkSZ, &bytesread);
+            if (read_result != FR_OK) {
+                result = 0x10;
+            } else if (bytesread) {
                 for (uint8 i = 0; i < BlkSZ; ++i)
                     _RamWrite(dmaAddr + i, dmabuf[i]);
+                result = 0x00;
+            } else {
+                result = 0x01;
             }
-            result = bytesread ? 0x00 : 0x01;
         } else if (!rand) {
             result = 0x01;
         } else if (fpos >= 65536L * BlkSZ) {

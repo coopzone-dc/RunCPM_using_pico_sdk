@@ -169,7 +169,7 @@ int main(void) {
     // ---- clocks first (stdio baud / USB depend on them) --------------------------------
     vreg_set_voltage(RUNCPM_VREG);
     sleep_ms(10);
-    set_sys_clock_khz(RUNCPM_SYS_KHZ, false); // returns false (and leaves the clock alone) if not achievable
+    bool clock_set = set_sys_clock_khz(RUNCPM_SYS_KHZ, false); // false if the requested clock is not achievable
 
     gpio_init(LED);
     gpio_set_dir(LED, GPIO_OUT);
@@ -253,6 +253,9 @@ int main(void) {
 
     snprintf(buf, sizeof(buf), "CPU-Clock            [\e[1m%luMhz\e[0m]\r\n", (unsigned long)(clock_get_hz(clk_sys) / 1000000));
     _puts(buf);
+    if (!clock_set) {
+        _puts("Warning: requested system clock unavailable; using the clock shown above.\r\n");
+    }
 
     // =====================================================================================
     // SD card (SPI pins and speed are in hw_config.c)
