@@ -36,6 +36,12 @@ static inline void delay(uint32 ms) {
 #define RC_LED_ON() gpio_put(LED, HIGH ^ LEDinv)
 #define RC_LED_OFF() gpio_put(LED, LOW ^ LEDinv)
 
+/* Write-only emulated 8-bit output latch at Z80 I/O port 10h.
+   Latch bits 0..3 drive GP2..GP5 as active-high LED outputs. */
+#define RC_LED_LATCH_PORT 0x10u
+#define RC_LED_LATCH_GPIO_MASK (0x0fu << 2)
+static uint8_t rc_led_latch = 0;
+
 /* BDOS 220..224 (board_digital_io / board_analog_io) - Arduino semantics:
    INPUT=0 OUTPUT=1 INPUT_PULLUP=2 INPUT_PULLDOWN=3, analogRead 10 bit, analogWrite 8 bit */
 static inline void pinMode(uint pin, uint mode) {
@@ -636,12 +642,26 @@ uint8 _sys_makedisk(uint8 drive) {
 /* Hardware abstraction functions */
 /*===============================================================================*/
 void _HardwareInit(void) {
+    rc_led_latch = 0;
+    for (uint pin = 2; pin <= 5; ++pin) {
+        gpio_init(pin);
+        gpio_put(pin, 0);
+        gpio_set_dir(pin, GPIO_OUT);
+    }
 }
 
 void _HardwareOut(const uint32 Port, const uint32 Value) {
+    // Decode the low 8 bits, as with a typical partially-decoded Z80 I/O bus.
+    if ((Port & 0xffu) == RC_LED_LATCH_PORT) {
+        rc_led_latch = (uint8_t)Value;
+        gpio_put_masked(RC_LED_LATCH_GPIO_MASK,
+                        ((uint32)rc_led_latch & 0x0fu) << 2);
+    }
 }
 
 uint32 _HardwareIn(const uint32 Port) {
+    if ((Port & 0xffu) == RC_LED_LATCH_PORT)
+        return rc_led_latch;
     return 0;
 }
 

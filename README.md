@@ -25,6 +25,9 @@ cmake --build build -j
 ```
 Flash `build/runcpm.uf2`. Console: USB CDC (same as before). `-DRUNCPM_STDIO_USB=OFF` → UART0 GPIO0/1.
 
+## Z80 LED output latch
+Z80 I/O port `10h` acts as an 8-bit output latch. Bits 0–3 drive GP2–GP5 respectively (1 = LED on, 0 = off); bits 4–7 are retained in the latch but unused. The port decodes the low 8 bits, so Z80 `OUT (10h),A` and `OUT (C),A` with `C=10h` both address it. Reading port `10h` returns the last written byte.
+
 Options (`-DNAME=value` on the cmake line):
 - `RUNCPM_CPM=3|2.2` (default 3), `RUNCPM_BANKS=n` (default 2 for CP/M 3, 1 for 2.2), `RUNCPM_CPU=1..4` (default 4)
 - `RUNCPM_Z80_IN_RAM=ON|OFF` (default OFF; ON may overflow RAM with 2 banks)

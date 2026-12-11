@@ -174,6 +174,7 @@ int main(void) {
     gpio_init(LED);
     gpio_set_dir(LED, GPIO_OUT);
     gpio_put(LED, LOW);
+    _HardwareInit();
 
     stdio_init_all();
 #if LIB_PICO_STDIO_USB
