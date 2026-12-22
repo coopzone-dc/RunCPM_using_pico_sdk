@@ -1,0 +1,7 @@
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/CMakeFiles/pioasm.dir
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/CMakeFiles/edit_cache.dir
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/CMakeFiles/rebuild_cache.dir
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/CMakeFiles/list_install_components.dir
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/CMakeFiles/install.dir
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/CMakeFiles/install/local.dir
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/CMakeFiles/install/strip.dir

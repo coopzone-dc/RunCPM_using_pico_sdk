@@ -1,0 +1,7 @@
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm/CMakeFiles/pioasm.dir
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm/CMakeFiles/edit_cache.dir
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm/CMakeFiles/rebuild_cache.dir
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm/CMakeFiles/list_install_components.dir
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm/CMakeFiles/install.dir
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm/CMakeFiles/install/local.dir
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm/CMakeFiles/install/strip.dir

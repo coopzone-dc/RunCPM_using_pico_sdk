@@ -1,0 +1,5 @@
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm-install/pioasm/pioasm
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm-install/pioasm/pioasmTargets.cmake
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm-install/pioasm/pioasmTargets-release.cmake
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm-install/pioasm/pioasmConfig.cmake
+/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico/pioasm-install/pioasm/pioasmConfigVersion.cmake

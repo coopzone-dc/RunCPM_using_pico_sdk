@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/derek/staging/RunCPM-pico-sdk/pico/pioasm/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

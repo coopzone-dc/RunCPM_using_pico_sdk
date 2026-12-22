@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/coop2/staging/RunCPM-pico-sdk/uf2/RunCPM_pico2/pioasm/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

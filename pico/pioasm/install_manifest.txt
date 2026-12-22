@@ -1,0 +1,5 @@
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm-install/pioasm/pioasm
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm-install/pioasm/pioasmTargets.cmake
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm-install/pioasm/pioasmTargets-release.cmake
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm-install/pioasm/pioasmConfig.cmake
+/home/derek/staging/RunCPM-pico-sdk/pico/pioasm-install/pioasm/pioasmConfigVersion.cmake
